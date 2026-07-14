@@ -1,0 +1,272 @@
+.card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    border-color: var(--color-border-strong);
+}
+
+/* Image area */
+.card__img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card__img-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-text-muted);
+    opacity: 0.5;
+}
+
+.card__img-placeholder svg {
+    width: 48px;
+    height: 48px;
+}
+
+.card__img-placeholder span {
+    font-size: 0.75rem;
+    font-family: var(--font-body);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Decorative pattern on placeholder */
+.card__img::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(45deg,
+            transparent,
+            transparent 8px,
+            color-mix(in srgb, var(--color-text) 3%, transparent) 8px,
+            color-mix(in srgb, var(--color-text) 3%, transparent) 9px);
+    pointer-events: none;
+}
+
+/* Badge */
+.badge {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    background: var(--color-accent);
+    color: var(--color-bg);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    z-index: 1;
+}
+
+.badge.badge--oferta {
+    background: #c0392b;
+}
+
+.badge.badge--nuevo {
+    background: #2c7a4b;
+}
+
+.badge.badge--premium {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+.badge.badge--mas-vendido {
+    background: var(--color-accent);
+}
+
+/* Body */
+.card__body {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: var(--space-2);
+}
+
+.card__category {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.card__name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--color-text);
+    line-height: 1.3;
+    margin: 0;
+}
+
+.card__desc {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+}
+
+/* Features */
+.card__features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+
+.feature-tag {
+    font-size: 0.68rem;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 2px 7px;
+}
+
+/* Rating */
+.card__rating {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.stars {
+    display: flex;
+    gap: 2px;
+}
+
+.star {
+    width: 14px;
+    height: 14px;
+    color: var(--color-accent);
+}
+
+.star.filled {
+    color: var(--color-accent);
+}
+
+.review-count {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+/* Price */
+.card__price {
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-top: auto;
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-3);
+}
+
+.price-info {
+    display: flex;
+}
+
+.price-main {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.price-original {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+}
+
+.discount-badge {
+    font-size: 0.7rem;
+    color: #c0392b;
+    font-weight: 700;
+    background: color-mix(in srgb, #c0392b 10%, transparent);
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 8px;
+}
+
+.price-cta {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+}
+
+/* Sizes */
+.card__sizes {
+    margin-top: var(--space-2);
+}
+
+.sizes-label {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+}
+
+.sizes-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.size-tag {
+    font-size: 0.65rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 2px 6px;
+    color: var(--color-text-muted);
+}
+
+/* Button */
+.card__btn {
+    background: var(--color-accent);
+    color: var(--color-bg);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-3);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: opacity 0.2s, transform 0.1s;
+    white-space: nowrap;
+}
+
+.card__btn:hover {
+    opacity: 0.88;
+}
+
+.card__btn:active {
+    transform: scale(0.96);
+}
